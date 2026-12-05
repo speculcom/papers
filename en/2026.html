@@ -156,9 +156,9 @@
 </aside>
 <main id="main">
 <section class="u26-hero"><div class="container">
-<p class="u26-kicker">Papers · 2026 additions · 2026-11-24</p>
-<h1 class="u26-h1">Six papers, six “what it does not claim” notes</h1>
-<p class="u26-lede">Edit-based training supervises only the first failure; high-stakes target formulation checks decision dependency; Byteification converts subword models to bytes with 49.1B tokens; JEPA-PRH tests cross-modal alignment at 109M; recognition–refusal explains “knowing it is unanswerable yet answering” as routing failure; Abstain-R1 does calibrated abstention at 3B.</p>
+<p class="u26-kicker">Papers · 2026 additions · 2026-12-06</p>
+<h1 class="u26-h1">Ten papers, ten “what it does not claim” notes</h1>
+<p class="u26-lede">Four papers added in December: Freehand returns decisions to the model, FrontierCowork tests real professional work (best 58.2), Knowcap makes model and document choice one decision, and JS² jointly optimises speculative decoding and scheduling. Earlier entries cover Edit-based training supervising only the first failure, high-stakes target formulation, Byteification, JEPA-PRH, recognition–refusal and calibrated abstention at 3B.</p>
 <p class="u26-note">Only entries with text-level evidence; each states the problem, evidence location, author-stated limits and what it does not claim. Preprints and peer review are labelled separately.</p>
 </div></section>
 <section class="u26-section"><div class="container">
@@ -193,7 +193,43 @@
 <circle cx="120" cy="262" r="6" style="fill:var(--cat-amber)"></circle>
 <text class="vz-t-strong" x="140" y="267">Abstain-R1</text>
 <text class="vz-t-dim" x="140" y="287">ACL / 对齐</text></svg><figcaption>By publication date, newest first; four have exact dates, two are dated by 2026 venue, with no invented day.</figcaption></figure>
-<div class="u26-grid"><article class="u26-card" id="edit-based-training">
+<div class="u26-grid"><article class="u26-card" id="freehand">
+    <div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">arXiv / agent harness</span></div>
+    <h2>Freehand: a minimal agent harness that leaves decisions to the model</h2>
+    <p class="u26-p">The paper "Freehand: The Bitter Lesson Comes to Agent Harnesses" (arXiv:2612.02442) gives a model only three things — a shell, memory it edits itself, and a meter for context/cost/time — and returns every other decision (workflow, tools, timeouts, compaction) to the model. Code is open-sourced on GitHub under the Microsoft organisation under MIT.</p>
+    <dl class="u26-dl"><dt>arXiv / submitted</dt><dd>2612.02442；2026-12-01；cs.AI / cs.CL / cs.SE</dd><dt>Compared</dt><dd>Codex、Claude Code、Gemini CLI、OpenCode、Pi、DeepSeek Harness</dd><dt>Settings</dt><dd>5 个领域、3 个前沿模型家族、11 项设置</dd><dt>Result</dt><dd>11 项全部得分最高、成本最低：平均 +5.1 分、成本 −49%；同配置重跑最快（其他框架慢 17–62%）</dd><dt>Reversal</dt><dd>在较弱模型上，第一方框架重新占优</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>It turns "how much should a harness decide for the model" into a comparable experiment rather than a design preference. For teams building or choosing an agent harness, it gives a clear condition: less is more with frontier models, while presets still help weaker ones.</p></div>
+    
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>This is an arXiv preprint, not peer reviewed; +5.1 points and −49% cost are the authors' own results within their comparison and must be re-measured on other tasks/models. The README marks it alpha with no sandbox — model commands run with the current user's privileges, so untrusted code needs a container or VM. "The best harness decides the least" is the authors' conclusion, not a general law.</p></div>
+    <p class="u26-src">Sources：<a href="https://arxiv.org/abs/2612.02442" rel="noopener" target="_blank">arXiv paper</a> · <a href="https://github.com/microsoft/FreeHand" rel="noopener" target="_blank">Microsoft/FreeHand official repo</a></p>
+  </article><article class="u26-card" id="frontiercowork">
+    <div class="u26-meta"><span class="u26-badge">2026-11-30</span><span class="u26-tag">arXiv / agent evaluation</span></div>
+    <h2>FrontierCowork: agents doing real professional work</h2>
+    <p class="u26-p">The FrontierCowork paper (arXiv:2611.41685) builds a benchmark of 120 real professional tasks across office documents, communication, research, engineering, business operations and media design, requiring usable deliverables such as working spreadsheets or editable design projects. It characterises six cowork challenges along temporal and spatial axes and scores with hidden verifiers.</p>
+    <dl class="u26-dl"><dt>arXiv / submitted</dt><dd>2611.41685；2026-11-30；cs.CL</dd><dt>Tasks</dt><dd>120 个，6 个专业领域</dd><dt>Challenges</dt><dd>工作延续、长程执行、动态适应、需求发现、跨资源依赖、多模态接地</dd><dt>Best score</dt><dd>十个前沿系统中最强 58.2 / 100；六个领域中四个低于 60</dd><dt>Scoring</dt><dd>隐藏验证器；无法程序化判断的质量交给独立模型评审</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>It splits "can an agent do the work" into six independently testable dimensions rather than one blended score. A best score of 58.2 says frontier systems still fail to pass on tasks with real deliverables and shifting requirements; teams building office or coding agents can use it as a regression set to locate whether they stall on context continuation or cross-resource dependency.</p></div>
+    
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>arXiv preprint, not peer reviewed; the 120 tasks are built from expert requirements and authentic materials but are a limited sample that cannot generalise to all professional work. Non-programmatic quality uses model review, with its own biases. 58.2 is the authors' reported best, not an industry-wide level and not measured on this site.</p></div>
+    <p class="u26-src">Sources：<a href="https://arxiv.org/abs/2611.41685" rel="noopener" target="_blank">arXiv paper</a> · <a href="https://hackcv.com/posts/research-brief-2026-12-01" rel="noopener" target="_blank">hackcv research brief (2026-12-01)</a></p>
+  </article><article class="u26-card" id="knowcap">
+    <div class="u26-meta"><span class="u26-badge">2026-11-30</span><span class="u26-tag">arXiv / routing</span></div>
+    <h2>Knowcap: choosing the model and its document as one decision</h2>
+    <p class="u26-p">The paper "Knowledge or Capability?" (arXiv:2612.00339) points out that in agent systems, which LLM a request is routed to and which document/skill file is loaded into the prompt interact: the same document may help one model and harm another. Knowcap makes the two choices as one purchase and wraps around any existing router and retriever.</p>
+    <dl class="u26-dl"><dt>arXiv / submitted</dt><dd>2612.00339；2026-11-30；cs.AI</dd><dt>Problem</dt><dd>路由器在看到文档效果前就选定 LLM；联合方法只看描述或总是加载</dd><dt>Method</dt><dd>估计每份文档对每个模型的增益，而不只是相关性</dd><dt>Evaluation</dt><dd>6 个领域 12 项设置；包在四个公开路由器中最强的一个之外</dd><dt>Result</dt><dd>接受率最高 +17.5 分；新文档到达时仍 +9.5 分</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>It exposes a common engineering assumption: a stronger router does not automatically remove the document–model interaction, because the router ranks models without the document. For teams doing RAG, skill loading and model routing, it is a concrete reason to optimise the two choices together.</p></div>
+    
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>arXiv preprint, not peer reviewed; the theoretical guarantee holds only under the paper's stated assumptions. The +17.5/+9.5 figures are the authors' results in their 12 settings, not independently reproduced; accept rate is a paper-defined metric, not user satisfaction or task success.</p></div>
+    <p class="u26-src">Sources：<a href="https://arxiv.org/abs/2612.00339" rel="noopener" target="_blank">arXiv paper</a></p>
+  </article><article class="u26-card" id="js2-serving">
+    <div class="u26-meta"><span class="u26-badge">2026-11-28</span><span class="u26-tag">arXiv / inference serving</span></div>
+    <h2>JS²: joint scheduling and speculative decoding for agentic serving</h2>
+    <p class="u26-p">The JS² paper (arXiv:2611.38629) finds that the bottleneck in agent serving shifts with concurrency: decoding latency at low concurrency, queueing delay at high concurrency. It prioritises tasks with fewer remaining LLM requests, using remaining-step-aware scheduling to create speculative-decoding opportunities, implemented on vLLM and SGLang.</p>
+    <dl class="u26-dl"><dt>arXiv / submitted</dt><dd>2611.38629；2026-11-28（v2 12-03）；cs.AI</dd><dt>Insight</dt><dd>高并发下投机解码可能反而变差；剩余步数少的任务优先可缩短高批时长</dd><dt>Implementation</dt><dd>vLLM 与 SGLang；独立 CUDA Graph 支持迭代级开关</dd><dt>Evaluation</dt><dd>3 个 LLM、4 类负载、3 种工作流、2 种 GPU、2 条真实服务轨迹</dd><dt>Result</dt><dd>平均任务完成时间最高加速 2.10×，尾延迟与吞吐相当</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>It jointly optimises speculative decoding and agent-level scheduling — usually tuned separately — and notes the former can degrade under heavy load. For teams running their own agent inference service, it is a direct reference for capacity planning and scheduling.</p></div>
+    
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>arXiv preprint, not peer reviewed; 2.10× is the authors' best speedup in their evaluation mix, not a universal gain. Remaining-step estimation relies on explicit plans, prompt-derived states and historical trajectory matching, and degrades if estimates are off. Not reproduced on this site.</p></div>
+    <p class="u26-src">Sources：<a href="https://arxiv.org/abs/2611.38629" rel="noopener" target="_blank">arXiv paper</a></p>
+  </article><article class="u26-card" id="edit-based-training">
 <div class="u26-meta"><span class="u26-badge">2026-11-19</span><span class="u26-tag">arXiv / training</span></div>
 <h2>Edit-based training: supervise only the first failure</h2>
 <p class="u26-p">Instead of imitating a full reasoning trajectory or rewarding the whole completion, an editor locates the first point of failure and supervises only a minimal replacement span. The method works offline or online, with supervision moving to the model’s current failure modes. The authors test it on Qwen3-32B with ReasonIF.</p>
