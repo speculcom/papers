@@ -100,7 +100,7 @@
 <div class="fx-top"><span class="fx-badge">Architecture</span></div>
 <h1>Scalable Diffusion Models with Transformers</h1>
 <p class="fx-entry-lead">Problem: can diffusion models use a Transformer instead of a U-Net backbone and scale like Gflops?<br/>Where the evidence sits: the abstract replaces the U-Net with a transformer over latent patches in latent diffusion; higher-Gflops DiTs (deeper/wider or more tokens) consistently have lower FID; DiT-XL/2 reaches FID 2.27 on ImageNet 256.<br/>What the authors say about limits: class-conditional ImageNet generation; FID is a single metric; training is expensive; text/video and other general generation are not validated.<br/>What it does not claim: not a general generative model; not FID as the only criterion; not a replacement for every U-Net.</p>
-<section class="fx-entry-sec"><h2>Key specs</h2><dl class="fx-specs"><div><dt>证据位置 / evidence</dt><dd>摘要：latent patches、Gflops、FID 2.27</dd></div><div><dt>FID / ImageNet 256</dt><dd>2.27（DiT-XL/2）</dd></div><div><dt>复现状态 / reproduction</dt><dd>未复现（只读摘要）</dd></div></dl></section>
+<section class="fx-entry-sec"><h2>Key specs</h2><dl class="fx-specs"><div><dt>Evidence</dt><dd>摘要：latent patches、Gflops、FID 2.27</dd></div><div><dt>FID / ImageNet 256</dt><dd>2.27（DiT-XL/2）</dd></div><div><dt>Reproduction</dt><dd>Not reproduced (abstract only)</dd></div></dl></section>
 <section class="fx-entry-sec"><h2>What the source says</h2><figure class="fx-evidence">
 <blockquote>replacing the commonly-used U-Net backbone with a transformer that operates on latent patches</blockquote>
 <figcaption><span class="fx-ev-n">1</span> <a href="https://arxiv.org/abs/2212.09748" rel="noopener">https://arxiv.org/abs/2212.09748</a></figcaption>
