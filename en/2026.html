@@ -156,8 +156,8 @@
 </aside>
 <main id="main">
 <section class="u26-hero"><div class="container">
-<p class="u26-kicker">Papers · 2026 additions · 2026-12-06</p>
-<h1 class="u26-h1">Ten papers, ten “what it does not claim” notes</h1>
+<p class="u26-kicker">Papers · 2026 additions · 2026-12-07</p>
+<h1 class="u26-h1">Thirteen papers, thirteen “what it does not claim” notes</h1>
 <p class="u26-lede">Four papers added in December: Freehand returns decisions to the model, FrontierCowork tests real professional work (best 58.2), Knowcap makes model and document choice one decision, and JS² jointly optimises speculative decoding and scheduling. Earlier entries cover Edit-based training supervising only the first failure, high-stakes target formulation, Byteification, JEPA-PRH, recognition–refusal and calibrated abstention at 3B.</p>
 <p class="u26-note">Only entries with text-level evidence; each states the problem, evidence location, author-stated limits and what it does not claim. Preprints and peer review are labelled separately.</p>
 </div></section>
@@ -193,7 +193,31 @@
 <circle cx="120" cy="262" r="6" style="fill:var(--cat-amber)"></circle>
 <text class="vz-t-strong" x="140" y="267">Abstain-R1</text>
 <text class="vz-t-dim" x="140" y="287">ACL / alignment</text></svg><figcaption>By publication date, newest first; four have exact dates, two are dated by 2026 venue, with no invented day.</figcaption></figure>
-<div class="u26-grid"><article class="u26-card" id="freehand">
+<div class="u26-grid"><article class="u26-card" id="agentic-geometric-perception">
+    <div class="u26-meta"><span class="u26-badge">2026-12-03</span><span class="u26-tag">arXiv / vision geometry</span></div>
+    <h2>Agentic Geometric Perception: agents that write 3D perception programs on the fly</h2>
+    <p class="u26-p">arXiv:2612.06322 (NVIDIA et al.) lets an off-the-shelf coding agent search over the inference procedure at test time: given images or video, a natural-language task and existing methods as tools, it writes and executes a program per sample, with no task-specific training.</p>
+    <dl class="u26-dl"><dt>arXiv / submitted</dt><dd>2612.06322；2026-12-03；cs.CV / cs.AI</dd><dt>Tasks</dt><dd>12 项：相机与物体位姿、点跟踪、视图合成</dd><dt>Result</dt><dd>16 个基准设置中 15 项超过最强既有方法，精度最高提升 5.8×</dd><dt>Method</dt><dd>现成 coding agent + 测试时计算；不训练新模型</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>3D perception pipelines used to be fixed in advance — which model, how to combine outputs, what to optimise. This paper makes the pipeline itself searchable by an agent and validates it across 12 task types, helping practitioners see which stages benefit.</p></div>
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>arXiv preprint, not peer reviewed; 15/16 and 5.8× are authors’ results within their settings. Widely reported figures (83% flow error reduction, 80% stereo, 106% 6DoF) are not in the abstract and are not used here. Test-time program writing adds latency and retries; the abstract gives no cost comparison.</p></div>
+    <p class="u26-src">Sources：<a href="https://arxiv.org/abs/2612.06322" rel="noopener" target="_blank">arXiv:2612.06322 paper</a> · <a href="https://agentic-geometric-perception.github.io" rel="noopener" target="_blank">Project page</a></p>
+  </article><article class="u26-card" id="waiting-for-godel">
+    <div class="u26-meta"><span class="u26-badge">2026-12-03</span><span class="u26-tag">arXiv / self-improvement</span></div>
+    <h2>Waiting for Gödel: scores rise, but the editor does not get better</h2>
+    <p class="u26-p">arXiv:2612.06167 separates two roles — the editor making a modification and the target being modified — and compares initial versus self-modified agents as editors of the same targets, isolating improvement ability from benchmark scores.</p>
+    <dl class="u26-dl"><dt>arXiv / submitted</dt><dd>2612.06167；2026-12-03；cs.AI；29 页 10 图</dd><dt>Scope</dt><dd>5 个模型、3 个基准；只改 agent 外壳，权重不动</dd><dt>Finding 1</dt><dd>自我修改让所有模型的验证集任务表现提升</dd><dt>Finding 2</dt><dd>进化后的编辑者并不稳定比初始版本改得更好，即使显式筛选编辑优势；只是每次修改 token 更少</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>Recursive self-improvement is usually evidenced by an upward curve. This paper offers a cheaper, harder-to-fake test: on unseen targets, does the descendant edit better than the original? For teams building such loops, the saving is real but the loop alone does not produce a qualitative jump.</p></div>
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>arXiv preprint, not peer reviewed; only harness-level self-modification with frozen weights across 5 models and 3 benchmarks. The authors also find a one-line prompt change substantially narrows previously reported editor advantage, so there is no stable evidence yet for "editors improve at improving".</p></div>
+    <p class="u26-src">Sources：<a href="https://arxiv.org/abs/2612.06167" rel="noopener" target="_blank">arXiv:2612.06167 paper</a></p>
+  </article><article class="u26-card" id="fireant">
+    <div class="u26-meta"><span class="u26-badge">2026-12-03</span><span class="u26-tag">arXiv / on-device agents</span></div>
+    <h2>FireAnt: stop screenshotting, treat phone apps as APIs</h2>
+    <p class="u26-p">arXiv:2612.06285 (Qualcomm AI Research) argues efficiency is a joint property of environment and agent: target apps are mocked as lightweight FastAPI servers, the agent plans over structured APIs and never over pixels, and a Portable Action Layer reconciles mock and on-device interfaces so the same policy deploys without retraining.</p>
+    <dl class="u26-dl"><dt>arXiv / submitted</dt><dd>2612.06285；2026-12-03；cs.AI</dd><dt>Baselines</dt><dd>GUI-grounded 与前沿通用 agent</dd><dt>Result</dt><dd>在 MobileWorld 与 MobileGym++ 上，成功率—效率两维 Pareto 优于对照</dd><dt>Deployment</dt><dd>在内存与延迟受限的真机上实现高效控制</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>The screenshot-locate-click loop is slow and expensive on device. FireAnt offers the alternative: when an app exposes structured APIs, let the agent use them directly, treating efficiency as something to design into the environment as well as the model.</p></div>
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>arXiv preprint, not peer reviewed; results hold in the authors’ mock environments and two benchmarks and depend on target apps exposing structured APIs — information on screen but absent from the API is invisible to the agent. Widely reported "4B beats 27B, 47.5% vs 42.1%" figures are not in the abstract and are not used here.</p></div>
+    <p class="u26-src">Sources：<a href="https://arxiv.org/abs/2612.06285" rel="noopener" target="_blank">arXiv:2612.06285 paper</a> · <a href="https://qualcomm-ai-research.github.io/device-api-agent" rel="noopener" target="_blank">Project page</a></p>
+  </article><article class="u26-card" id="freehand">
     <div class="u26-meta"><span class="u26-badge">2026-12-01</span><span class="u26-tag">arXiv / agent harness</span></div>
     <h2>Freehand: a minimal agent harness that leaves decisions to the model</h2>
     <p class="u26-p">The paper "Freehand: The Bitter Lesson Comes to Agent Harnesses" (arXiv:2612.02442) gives a model only three things — a shell, memory it edits itself, and a meter for context/cost/time — and returns every other decision (workflow, tools, timeouts, compaction) to the model. Code is open-sourced on GitHub under the Microsoft organisation under MIT.</p>
