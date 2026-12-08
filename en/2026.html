@@ -156,8 +156,8 @@
 </aside>
 <main id="main">
 <section class="u26-hero"><div class="container">
-<p class="u26-kicker">Papers · 2026 additions · 2026-12-07</p>
-<h1 class="u26-h1">Thirteen papers, thirteen “what it does not claim” notes</h1>
+<p class="u26-kicker">Papers · 2026 additions · 2026-12-08</p>
+<h1 class="u26-h1">Fourteen papers, fourteen “what it does not claim” notes</h1>
 <p class="u26-lede">Four papers added in December: Freehand returns decisions to the model, FrontierCowork tests real professional work (best 58.2), Knowcap makes model and document choice one decision, and JS² jointly optimises speculative decoding and scheduling. Earlier entries cover Edit-based training supervising only the first failure, high-stakes target formulation, Byteification, JEPA-PRH, recognition–refusal and calibrated abstention at 3B.</p>
 <p class="u26-note">Only entries with text-level evidence; each states the problem, evidence location, author-stated limits and what it does not claim. Preprints and peer review are labelled separately.</p>
 </div></section>
@@ -193,7 +193,15 @@
 <circle cx="120" cy="262" r="6" style="fill:var(--cat-amber)"></circle>
 <text class="vz-t-strong" x="140" y="267">Abstain-R1</text>
 <text class="vz-t-dim" x="140" y="287">ACL / alignment</text></svg><figcaption>By publication date, newest first; four have exact dates, two are dated by 2026 venue, with no invented day.</figcaption></figure>
-<div class="u26-grid"><article class="u26-card" id="agentic-geometric-perception">
+<div class="u26-grid"><article class="u26-card" id="harnesstax">
+    <div class="u26-meta"><span class="u26-badge">2026-12-03</span><span class="u26-tag">arXiv / agent evaluation</span></div>
+    <h2>HarnessTax: change the agent harness, keep the score, double the bill</h2>
+    <p class="u26-p">arXiv:2612.05657 (UC Berkeley, Arena) places eight models into three harnesses — Claude Code, Codex and Pi — and compares them pairwise on four benchmarks. With the model fixed, the harness barely changes success rate but strongly changes cost; the authors call this the harness tax.</p>
+    <dl class="u26-dl"><dt>arXiv / submitted</dt><dd>2612.05657；2026-12-03；cs.AI / cs.LG / cs.SE</dd><dt>Scope</dt><dd>8 models x 3 harnesses x 4 benchmarks: SWE-bench Lite, Terminal-Bench 2.0 / 4.0, Science 0.1</dd><dt>Cost gap</dt><dd>Median 1.33x and up to 5.1x cost among comparisons with similar success rates</dd><dt>Example</dt><dd>Claude Fable 5 on Terminal-Bench 4.0 costs 2.1x more in Claude Code than in Pi, with no statistically detectable success gap</dd><dt>Ablation</dt><dd>Enabling subagents in Codex raises cost 3.0x without improving success</dd></dl>
+    <div class="u26-block"><b>Why it matters</b><p>Coding-agent comparisons often blur the model with the shell around it. This paper separates them and shows that the extra spend mostly comes from system prompts, tool definitions and accumulated context re-sent on every call — including tools the model never invokes.</p></div>
+    <div class="u26-block u26-boundary"><b>Boundary / what it does not claim</b><p>arXiv preprint, not peer reviewed. All four benchmarks are public and models may have seen tasks, which the authors list as a limitation. The study covers coding and terminal tasks only, not interactive experience, safety or human-in-the-loop sessions; all figures are the authors’ results and were not reproduced here.</p></div>
+    <p class="u26-src">Sources：<a href="https://arxiv.org/abs/2612.05657" rel="noopener" target="_blank">arXiv:2612.05657 paper</a></p>
+  </article><article class="u26-card" id="agentic-geometric-perception">
     <div class="u26-meta"><span class="u26-badge">2026-12-03</span><span class="u26-tag">arXiv / vision geometry</span></div>
     <h2>Agentic Geometric Perception: agents that write 3D perception programs on the fly</h2>
     <p class="u26-p">arXiv:2612.06322 (NVIDIA et al.) lets an off-the-shelf coding agent search over the inference procedure at test time: given images or video, a natural-language task and existing methods as tools, it writes and executes a program per sample, with no task-specific training.</p>
